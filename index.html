@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#101820" />
+    <title>Jump F-V Profile</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar" aria-label="Athlete list">
+        <div class="brand-row">
+          <div>
+            <p class="eyebrow">Squat jump assessment</p>
+            <h1>F-V Profile</h1>
+          </div>
+          <button id="newAthleteBtn" class="icon-btn primary" title="New athlete" aria-label="New athlete">
+            <span>+</span>
+          </button>
+        </div>
+
+        <label class="search-box">
+          <span>Search</span>
+          <input id="athleteSearch" type="search" placeholder="Name, team, ID" autocomplete="off" />
+        </label>
+
+        <div id="athleteList" class="athlete-list"></div>
+
+        <div class="data-actions">
+          <button id="exportBtn" type="button">Export data</button>
+          <label class="file-action">
+            Import data
+            <input id="importInput" type="file" accept="application/json,.json" />
+          </label>
+        </div>
+      </aside>
+
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <p id="activeAthleteId" class="eyebrow">No athlete selected</p>
+            <h2 id="activeAthleteName">Create or select an athlete</h2>
+          </div>
+          <div class="topbar-actions">
+            <button id="saveAthleteBtn" type="button">Save athlete</button>
+            <button id="newTestBtn" type="button" class="primary">New test</button>
+          </div>
+        </header>
+
+        <section class="panel athlete-panel" aria-label="Athlete details">
+          <div class="section-head">
+            <h3>Athlete</h3>
+            <p>IDs are generated automatically and stay attached to every test.</p>
+          </div>
+          <div class="form-grid">
+            <label>Name <input id="athleteName" type="text" placeholder="Athlete name" /></label>
+            <label>Team <input id="athleteTeam" type="text" placeholder="Team / squad" /></label>
+            <label>Sport <input id="athleteSport" type="text" placeholder="Sport" /></label>
+            <label>Sex <select id="athleteSex"><option value="">Not set</option><option>Female</option><option>Male</option><option>Other</option></select></label>
+            <label>Date of birth <input id="athleteDob" type="date" /></label>
+            <label>Body mass (kg) <input id="bodyMass" type="number" inputmode="decimal" min="1" step="0.1" /></label>
+            <label>Body height (cm) <input id="bodyHeight" type="number" inputmode="decimal" min="1" step="0.1" /></label>
+            <label>Lower-limb length (cm) <input id="lowerLimbLength" type="number" inputmode="decimal" min="1" step="0.1" /></label>
+            <label>Initial height (cm) <input id="initialHeight" type="number" inputmode="decimal" min="1" step="0.1" /></label>
+            <label>Push-off distance (cm) <input id="pushOffDistance" type="number" tabindex="-1" readonly /></label>
+          </div>
+        </section>
+
+        <section class="content-grid">
+          <section class="panel test-panel" aria-label="Test editor">
+            <div class="section-head">
+              <div>
+                <h3>Test Session</h3>
+                <p id="testMeta">No test selected</p>
+              </div>
+              <div class="inline-actions">
+                <label class="file-action compact">
+                  CSV
+                  <input id="csvInput" type="file" accept=".csv,text/csv" />
+                </label>
+                <button id="saveTestBtn" type="button" class="primary">Save test</button>
+              </div>
+            </div>
+
+            <div class="form-grid test-fields">
+              <label>Test date <input id="testDate" type="date" /></label>
+              <label>Protocol <select id="testProtocol"><option>Squat jump</option><option>Countermovement jump</option></select></label>
+              <label>Tester <input id="tester" type="text" placeholder="Coach / practitioner" /></label>
+              <label>Sfv opt (N.s/m/kg) <input id="targetSfv" type="number" inputmode="decimal" step="0.1" value="-15.0" /></label>
+              <label>Notes <input id="testNotes" type="text" placeholder="Readiness, injury status, setup notes" /></label>
+            </div>
+
+            <div class="jump-table-wrap">
+              <table class="jump-table">
+                <thead>
+                  <tr>
+                    <th>Trial</th>
+                    <th>External load (kg)</th>
+                    <th>Jump height (cm)</th>
+                    <th>Force (N)</th>
+                    <th>Velocity (m/s)</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="jumpRows"></tbody>
+              </table>
+            </div>
+            <button id="addJumpBtn" type="button" class="ghost">Add loaded jump</button>
+          </section>
+
+          <section class="panel results-panel" aria-label="Profile results">
+            <div class="section-head">
+              <h3>Current Profile</h3>
+              <p>Calculated when at least two valid loads are entered.</p>
+            </div>
+            <div class="metric-grid">
+              <div><span>F0</span><strong id="metricF0">--</strong><small>N</small></div>
+              <div><span>F0 rel.</span><strong id="metricF0Rel">--</strong><small>N/kg</small></div>
+              <div><span>V0</span><strong id="metricV0">--</strong><small>m/s</small></div>
+              <div><span>Pmax</span><strong id="metricPmax">--</strong><small>W</small></div>
+              <div><span>Pmax rel.</span><strong id="metricPmaxRel">--</strong><small>W/kg</small></div>
+              <div><span>Slope</span><strong id="metricSlope">--</strong><small>N/(m/s)</small></div>
+              <div><span>Sfv</span><strong id="metricSfv">--</strong><small>N.s/m/kg</small></div>
+              <div><span>R²</span><strong id="metricR2">--</strong><small>fit quality</small></div>
+              <div><span>Profile</span><strong id="metricProfilePct">--</strong><small>of target</small></div>
+            </div>
+            <div id="interpretationBox" class="interpretation-box">
+              Enter at least two valid jumps to interpret the profile.
+            </div>
+            <canvas id="profileChart" width="780" height="440" aria-label="Force velocity profile chart"></canvas>
+          </section>
+        </section>
+
+        <section class="panel history-panel" aria-label="Test history">
+          <div class="section-head">
+            <h3>Test History</h3>
+            <p>Select tests to overlay on the chart.</p>
+          </div>
+          <div id="testHistory" class="test-history"></div>
+        </section>
+      </section>
+    </main>
+
+    <template id="jumpRowTemplate">
+      <tr>
+        <td class="trial-number"></td>
+        <td><input class="load-input" type="number" inputmode="decimal" min="0" step="0.5" /></td>
+        <td><input class="height-input" type="number" inputmode="decimal" min="0" step="0.1" /></td>
+        <td class="force-cell">--</td>
+        <td class="velocity-cell">--</td>
+        <td><button class="remove-row icon-btn" type="button" title="Remove trial" aria-label="Remove trial">x</button></td>
+      </tr>
+    </template>
+
+    <script src="app.js"></script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js");
+        });
+      }
+    </script>
+  </body>
+</html>

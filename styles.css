@@ -1,0 +1,383 @@
+:root {
+  color-scheme: light;
+  --ink: #18202a;
+  --muted: #687482;
+  --line: #d9e0e7;
+  --panel: #ffffff;
+  --page: #eef3f6;
+  --accent: #007f78;
+  --accent-ink: #ffffff;
+  --warm: #f0b44c;
+  --danger: #b54343;
+  --shadow: 0 18px 50px rgba(24, 32, 42, 0.1);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  background: var(--page);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button, .file-action {
+  min-height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 14px;
+  color: var(--ink);
+  background: #fff;
+  cursor: pointer;
+}
+
+button.primary, .icon-btn.primary {
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  background: var(--accent);
+}
+
+.ghost {
+  width: 100%;
+  margin-top: 14px;
+  border-style: dashed;
+  color: var(--accent);
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  min-height: 100vh;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 22px;
+  background: #101820;
+  color: #fff;
+}
+
+.brand-row, .topbar, .section-head, .inline-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.brand-row h1, .topbar h2, .section-head h3 {
+  margin: 0;
+  letter-spacing: 0;
+}
+
+.brand-row h1 { font-size: 28px; }
+.topbar h2 { font-size: 30px; }
+.section-head h3 { font-size: 18px; }
+
+.eyebrow {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.sidebar .eyebrow, .sidebar .search-box span {
+  color: #afbdc9;
+}
+
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  min-width: 42px;
+  padding: 0;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.search-box, label {
+  display: grid;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.search-box input, input, select {
+  width: 100%;
+  height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 12px;
+  color: var(--ink);
+  background: #fff;
+}
+
+input[readonly] {
+  color: #3c4b57;
+  background: #edf3f4;
+}
+
+.athlete-list {
+  display: grid;
+  gap: 8px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.athlete-card {
+  display: grid;
+  gap: 3px;
+  width: 100%;
+  min-height: 66px;
+  border-color: rgba(255,255,255,0.12);
+  color: #fff;
+  background: rgba(255,255,255,0.06);
+  text-align: left;
+}
+
+.athlete-card.active {
+  border-color: var(--warm);
+  background: rgba(240,180,76,0.16);
+}
+
+.athlete-card small {
+  color: #afbdc9;
+}
+
+.data-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.file-action {
+  display: inline-grid;
+  place-items: center;
+  font-weight: 700;
+}
+
+.file-action input {
+  display: none;
+}
+
+.workspace {
+  display: grid;
+  align-content: start;
+  gap: 18px;
+  padding: 22px;
+}
+
+.topbar {
+  min-height: 68px;
+}
+
+.topbar-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.panel {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.section-head {
+  margin-bottom: 16px;
+}
+
+.section-head p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(140px, 1fr));
+  gap: 14px;
+}
+
+.test-fields {
+  grid-template-columns: repeat(2, minmax(180px, 1fr));
+  margin-bottom: 16px;
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: minmax(520px, 1.15fr) minmax(420px, 0.85fr);
+  gap: 18px;
+}
+
+.jump-table-wrap {
+  overflow-x: auto;
+}
+
+.jump-table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+}
+
+.jump-table th, .jump-table td {
+  height: 52px;
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.jump-table th {
+  color: var(--muted);
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.jump-table input {
+  min-width: 128px;
+}
+
+.remove-row {
+  width: 34px;
+  min-width: 34px;
+  min-height: 34px;
+  color: var(--danger);
+}
+
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.metric-grid div {
+  min-height: 84px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px;
+  background: #f7fafb;
+}
+
+.metric-grid span, .metric-grid small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.metric-grid strong {
+  display: block;
+  margin: 6px 0 2px;
+  font-size: 24px;
+}
+
+.interpretation-box {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 14px;
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--accent);
+  border-radius: 8px;
+  padding: 12px 14px;
+  background: #f7fafb;
+}
+
+.interpretation-box strong {
+  font-size: 16px;
+}
+
+.interpretation-box span {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+canvas {
+  width: 100%;
+  aspect-ratio: 39 / 22;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.test-history {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.history-item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 68px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px;
+  background: #fff;
+}
+
+.history-item input {
+  width: 20px;
+  height: 20px;
+}
+
+.history-item strong, .history-item span {
+  display: block;
+}
+
+.history-item span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.delete-test {
+  color: var(--danger);
+}
+
+@media (max-width: 980px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    min-height: auto;
+  }
+
+  .content-grid, .form-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .workspace, .sidebar {
+    padding: 16px;
+  }
+
+  .topbar, .section-head {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .topbar-actions, .inline-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .content-grid, .form-grid, .test-fields, .metric-grid {
+    grid-template-columns: 1fr;
+  }
+}
